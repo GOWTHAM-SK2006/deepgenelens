@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+xgboost
+scikit-learn
+pandas
+numpy
+torch
+shap
+python-multipart
+python-dotenv
+alembic

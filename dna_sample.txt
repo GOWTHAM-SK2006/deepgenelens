@@ -1,0 +1,4 @@
+# DeepGeneLens DNA Sample File
+rs7903146,TT
+rs12255372,GT
+rs5219,GG
