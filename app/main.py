@@ -1,8 +1,10 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from app.schemas.inference import InferenceInput, PredictionResult, FeatureImportance
 from app.models.engine import MLEngine
 import uvicorn
+import os
 
 app = FastAPI(
     title="DeepGeneLens AI",
@@ -13,12 +15,13 @@ app = FastAPI(
 # Global engine instance
 engine = MLEngine()
 
-# Mount Static Files
+# Mount Static Files (CSS, JS, etc.)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.get("/")
 async def root():
-    return {"message": "DeepGeneLens AI API is online", "accuracy_baseline": ">= 95% comparable to hardware"}
+    """Serve the frontend HTML page."""
+    return FileResponse("static/index.html")
 
 @app.post("/api/v1/predict", response_model=PredictionResult)
 async def predict(data: InferenceInput):
@@ -50,4 +53,5 @@ async def predict(data: InferenceInput):
         raise HTTPException(status_code=500, detail=str(e))
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
